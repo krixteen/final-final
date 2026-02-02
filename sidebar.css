@@ -1,0 +1,43 @@
+/* sidebar.css */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    background-color: #f8fafc;
+}
+
+.sidebar-container {
+    background: #1e293b !important;
+    height: 100vh !important;
+    width: 280px !important;
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 9999 !important;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.2) !important;
+}
+
+.main-content {
+    margin-left: 280px !important;
+    width: calc(100% - 280px) !important;
+    min-height: 100vh;
+}
+
+/* Siguraduhin na hindi gagalaw ang mga link */
+.nav-menu a {
+    text-decoration: none !important;
+    padding: 12px 18px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    height: 45px !important;
+    color: #94a3b8;
+}
+
+.nav-menu a i {
+    width: 20px !important;
+    text-align: center !important;
+}

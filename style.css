@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    /* Eto ang tatanggal sa mga lilitaw na anino o outline */
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #f8fafc;
+    display: flex;
+}
+
+/* SIDEBAR: ABSOLUTE LOCK */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #0f172a;
+    position: fixed;
+    left: 0; top: 0;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.sidebar-logo { text-align: center; margin-bottom: 50px; }
+.sidebar-logo h2 { color: white; font-size: 18px; font-weight: 700; }
+
+/* NAV LINKS - NO SHADOW LOCK */
+.nav-menu { display: flex; flex-direction: column; gap: 5px; }
+
+.navlink {
+    display: flex;
+    align-items: center;
+    color: #94a3b8;
+    text-decoration: none !important; /* Siguradong walang underline */
+    padding: 12px 15px;
+    border-radius: 10px;
+    height: 50px;
+    transition: background 0.2s;
+    user-select: none; /* Hindi maha-highlight ang text */
+}
+
+/* Tatanggalin ang focus shadow na may letters */
+.navlink:focus, .navlink:active {
+    outline: none;
+    box-shadow: none;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.icon-box {
+    width: 35px;
+    min-width: 35px;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+}
+
+.navlink:hover, .navlink.active {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: white !important;
+}
+
+.navlink.active { background-color: #1e293b !important; }
+
+/* LOGOUT AT THE BOTTOM */
+.logout-section { margin-top: auto; }
+.logout-link {
+    display: flex;
+    align-items: center;
+    color: #f87171;
+    text-decoration: none !important;
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 40px;
+}
+
+/* Container ng Certificate */
+.certificate-container {
+    position: relative; /* Importante para sa positioning ng watermark */
+    width: 800px;
+    margin: 0 auto;
+    padding: 50px;
+    background: white;
+    border: 1px solid #ddd;
+    overflow: hidden; /* Para hindi lumampas ang logo */
+}
+
+/* Ang Watermark Logo */
+.watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg); /* Gitna at nakatagilid ng konti */
+    width: 400px; /* Sukat ng watermark */
+    opacity: 0.08; /* Dito mo control kung gaano kalabo (0.05 to 0.1 ang ideal) */
+    pointer-events: none; /* Para ma-highlight pa rin ang text sa ibabaw */
+    z-index: 0;
+}
+
+/* Siguraduhin na ang text ay nasa ibabaw */
+.certificate-content {
+    position: relative;
+    z-index: 1;
+}
